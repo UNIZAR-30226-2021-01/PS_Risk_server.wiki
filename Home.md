@@ -1,1 +1,1 @@
-Welcome to the PS_Risk_server wiki!
+En esta wiki se presenta la documentación del código desarrollado para el servidor del proyecto de la asignatura Proyecto Software.
