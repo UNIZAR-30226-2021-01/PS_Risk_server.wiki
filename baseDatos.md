@@ -193,12 +193,10 @@ CrearJugador crea un jugador mediante los datos de un usuario\.
 
 Partida almacena los datos relativos a una partida\. Una partida sin iniciar es una sala de espera\.
 
-```
 Las etiquetas `mapstructure` son para codificar los datos que se envian a través de
 los websockets.
 
 Las etiquetas `json` son para codificar los datos que se guardan en la base de datos.
-```
 
 ```go
 type Partida struct {
@@ -293,8 +291,7 @@ BorrarPartida borra una partida de la base de datos\. Devuelve un error si no se
 ### func \(\*PartidaDAO\) [CrearPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L50-L51>)
 
 ```go
-func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string,
-    wsCreador *websocket.Conn) (*Partida, error)
+func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string, wsCreador *websocket.Conn) (*Partida, error)
 ```
 
 CrearPartida crea una partida y la guarda en la base de datos\. Devuelve error en caso de que no se haya podido crear\.
@@ -479,8 +476,7 @@ ActualizarUsuario modifica en la base de datos un usuario\. Si se modifica corre
 ### func \(\*UsuarioDAO\) [CrearCuenta](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L72-L73>)
 
 ```go
-func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string,
-    recibeCorreos bool) (Usuario, error)
+func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string, recibeCorreos bool) (Usuario, error)
 ```
 
 CrearCuenta crea una cuenta de usuario en la base de datos y devuelve el usuario creado\. Devuelve error en caso de no poder crearla\.
