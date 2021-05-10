@@ -6,6 +6,8 @@
 import "PS_Risk_server/mensajesInternos"
 ```
 
+El paquete mensajesInternos proporciona tipos de datos para enviar la información que se recibe de los usuarios conectados a una sala o partida desde la goroutine que recibe los mensajes a la que gestiona la sala o partida\.
+
 ## Index
 
 - [type CuentaEliminada](<#type-cuentaeliminada>)
@@ -22,7 +24,7 @@ import "PS_Risk_server/mensajesInternos"
 - [type SalidaUsuario](<#type-salidausuario>)
 
 
-## type [CuentaEliminada](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L104-L106>)
+## type [CuentaEliminada](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L109-L111>)
 
 CuentaEliminada indica que se ha borrado la cuenta de usuario de un jugador\.
 
@@ -32,7 +34,7 @@ type CuentaEliminada struct {
 }
 ```
 
-## type [FinPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L90>)
+## type [FinPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L95>)
 
 FinPartida indica que la partida ha terminado\.
 
@@ -40,7 +42,7 @@ FinPartida indica que la partida ha terminado\.
 type FinPartida struct{}
 ```
 
-## type [InicioPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L35-L37>)
+## type [InicioPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L40-L42>)
 
 InicioPartida indica que un usuario ha solicitado que comience la partida y cuál es su id\.
 
@@ -50,7 +52,7 @@ type InicioPartida struct {
 }
 ```
 
-## type [InvitacionPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L43-L45>)
+## type [InvitacionPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L48-L50>)
 
 InvitacionPartida indica que un usuario quiere invitar a otro a la partida\, y los ids de ambos\.
 
@@ -60,7 +62,7 @@ type InvitacionPartida struct {
 }
 ```
 
-## type [LlegadaUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L17-L21>)
+## type [LlegadaUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L22-L26>)
 
 LlegadaUsuario indica que un usuario quiere unirse a la partida\, cuál es su id y cuál es la conexión con él\.
 
@@ -72,7 +74,7 @@ type LlegadaUsuario struct {
 }
 ```
 
-## type [MensajeAtaque](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L69-L74>)
+## type [MensajeAtaque](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L74-L79>)
 
 MensajeAtaque indica desde qué territorio ataca un jugador\, con cuántas tropas y a qué territorio\.
 
@@ -85,7 +87,7 @@ type MensajeAtaque struct {
 }
 ```
 
-## type [MensajeFase](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L51-L53>)
+## type [MensajeFase](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L56-L58>)
 
 MensajeFase indica que un usuario quiere avanzar la fase de turno en la que se encuentra\.
 
@@ -95,7 +97,7 @@ type MensajeFase struct {
 }
 ```
 
-## type [MensajeInvalido](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L96-L99>)
+## type [MensajeInvalido](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L101-L104>)
 
 MensajeInvalido indica que se ha recibido un mensaje incorrecto\, el id del emisor y una explicación del error\.
 
@@ -106,7 +108,7 @@ type MensajeInvalido struct {
 }
 ```
 
-## type [MensajeMover](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L80-L85>)
+## type [MensajeMover](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L85-L90>)
 
 MensajeMover indica cuántas tropas mueve un jugador\, desde qué territorio y hasta cuál\.
 
@@ -119,7 +121,7 @@ type MensajeMover struct {
 }
 ```
 
-## type [MensajePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L11>)
+## type [MensajePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L16>)
 
 MensajePartida es la interfaz que deben implementar todos los mensajes que recibe una partida\.
 
@@ -127,7 +129,7 @@ MensajePartida es la interfaz que deben implementar todos los mensajes que recib
 type MensajePartida interface{}
 ```
 
-## type [MensajeRefuerzos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L59-L63>)
+## type [MensajeRefuerzos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L64-L68>)
 
 MensajeRefuerzos indica cuántas tropas de refuerzo quiere colocar un jugador y en qué territorio\.
 
@@ -139,7 +141,7 @@ type MensajeRefuerzos struct {
 }
 ```
 
-## type [SalidaUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L27-L29>)
+## type [SalidaUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajesInternos/mensajesInternos.go#L32-L34>)
 
 SalidaUsuario indica que un usuario se ha desconectado de la partida y cuál es su id\.
 

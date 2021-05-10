@@ -6,6 +6,8 @@
 import "PS_Risk_server/mensajes"
 ```
 
+El paquete mensajes proporciona un tipo de dato para leer\, almacenar y manipular los mensajes en formato JSON que se intercambian con los clientes\, funciones para crear un mensaje a partir de los datos que debe contener\, y los códigos de los distintos tipos de error que se pueden producir\.
+
 ## Index
 
 - [Constants](<#constants>)
@@ -32,13 +34,13 @@ const (
 )
 ```
 
-## type [JsonData](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L11>)
+## type [JsonData](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L17>)
 
 ```go
 type JsonData map[string]interface{}
 ```
 
-### func [AmigoJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L67>)
+### func [AmigoJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L73>)
 
 ```go
 func AmigoJson(id, icono, aspecto int, nombre string) JsonData
@@ -46,7 +48,7 @@ func AmigoJson(id, icono, aspecto int, nombre string) JsonData
 
 AmigoJson devuelve en formato json los datos de un usuario que se muestran a sus amigos\.
 
-### func [CosmeticoJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L34>)
+### func [CosmeticoJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L40>)
 
 ```go
 func CosmeticoJson(id, precio int) JsonData
@@ -54,7 +56,7 @@ func CosmeticoJson(id, precio int) JsonData
 
 CosmeticoJson devuelve un cosmetico \(icono o aspecto\) en formato json con los datos proporcionados\.
 
-### func [ErrorJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L44>)
+### func [ErrorJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L50>)
 
 ```go
 func ErrorJson(e string, c int) JsonData
@@ -62,7 +64,7 @@ func ErrorJson(e string, c int) JsonData
 
 ErrorJson devuelve un error en formato json con la información proporcionada\.
 
-### func [ErrorJsonPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L55>)
+### func [ErrorJsonPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L61>)
 
 ```go
 func ErrorJsonPartida(e string, c int) JsonData
@@ -70,7 +72,7 @@ func ErrorJsonPartida(e string, c int) JsonData
 
 ErrorJsonPartida devuelve un error en formato json con la información proporcionada y un campo "\_tipoMensaje"\.
 
-### func [NotificacionJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L80>)
+### func [NotificacionJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L86>)
 
 ```go
 func NotificacionJson(idE int, tipo, info string) JsonData
@@ -78,7 +80,7 @@ func NotificacionJson(idE int, tipo, info string) JsonData
 
 NotificacionJson devuelve una notificación en formato json con la información proporcionada\.
 
-### func [UsuarioJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L16-L17>)
+### func [UsuarioJson](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/mensajes/mensajes.go#L22-L23>)
 
 ```go
 func UsuarioJson(id, icono, aspecto, riskos int, nombre, correo, clave string,

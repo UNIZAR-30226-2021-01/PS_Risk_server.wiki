@@ -6,6 +6,8 @@
 import "PS_Risk_server/baseDatos"
 ```
 
+El paquete baseDatos proporciona funciones y tipos de datos para acceder a la base de datos de usuarios y partidas de PixelRisk y manipular los datos leídos\.
+
 ## Index
 
 - [func CrearBD(bbdd string, crearCuentasTest bool) (*sql.DB, error)](<#func-crearbd>)
@@ -91,7 +93,7 @@ import "PS_Risk_server/baseDatos"
   - [func (dao *UsuarioDAO) ObtenerUsuarioId(id int) (Usuario, error)](<#func-usuariodao-obtenerusuarioid>)
 
 
-## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L26>)
+## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L30>)
 
 ```go
 func CrearBD(bbdd string, crearCuentasTest bool) (*sql.DB, error)
@@ -99,7 +101,7 @@ func CrearBD(bbdd string, crearCuentasTest bool) (*sql.DB, error)
 
 CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\. Si crearCuentasTest es true\, crea algunas cuentas de usuario\. Si ocurre algún error al abrir la conexión con la base de datos\, lo devuelve\.
 
-## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L45>)
+## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L49>)
 
 ```go
 func CrearBDLocal(bbdd string) (*sql.DB, error)
@@ -238,7 +240,7 @@ Robar añade una carta del tipo indicado a la mano\.
 
 Partida almacena los datos relativos a una partida\. Una partida sin iniciar es una sala de espera\.
 
-Las etiquetas `mapstructure` son para codificar los datos que se envian a través de
+Las etiquetas `mapstructure` son para codificar los datos que se envían a través de
 los websockets.
 
 Las etiquetas `json` son para codificar los datos que se guardan en la base de datos.
@@ -272,7 +274,7 @@ func (p *Partida) AnularInicio()
 
 AnularInicio anula el inicio de una partida\.
 
-### func \(\*Partida\) [AsignarRefuerzos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L603>)
+### func \(\*Partida\) [AsignarRefuerzos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L609>)
 
 ```go
 func (p *Partida) AsignarRefuerzos(id int)
@@ -280,7 +282,7 @@ func (p *Partida) AsignarRefuerzos(id int)
 
 AsignarRefuerzos calcula la cantidad de refuerzos que le corresponden al jugador indicado según el estado de la partida y se los asigna\.
 
-### func \(\*Partida\) [Ataque](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L405>)
+### func \(\*Partida\) [Ataque](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L411>)
 
 ```go
 func (p *Partida) Ataque(idOrigen, idDestino, idJugador, atacantes int) mensajes.JsonData
@@ -288,7 +290,7 @@ func (p *Partida) Ataque(idOrigen, idDestino, idJugador, atacantes int) mensajes
 
 Ataque realiza un ataque entre los territorios indicados y devuelve un json con el estado de los territorios involucrados después del ataque y los valores obtenidos en los dados\. Si ocurre algún error lo devuelve en formato json\.
 
-### func \(\*Partida\) [AvanzarFase](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L668>)
+### func \(\*Partida\) [AvanzarFase](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L674>)
 
 ```go
 func (p *Partida) AvanzarFase(jugador int) mensajes.JsonData
@@ -304,37 +306,47 @@ func (p *Partida) EntrarPartida(u Usuario, ws *websocket.Conn) error
 
 EntrarPartida añade un usuario a la partida\. Devuelve error en caso de no poder hacerlo\.
 
-### func \(\*Partida\) [Enviar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L811>)
+### func \(\*Partida\) [Enviar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L846>)
 
 ```go
 func (p *Partida) Enviar(id int, mensaje mensajes.JsonData)
 ```
 
-### func \(\*Partida\) [EnviarATodos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L795>)
+Enviar envía el mensaje pasado como parámetro al usuario con el identificador global indicado\, por el websocket correspondiente en la partida \`p\`\.
+
+### func \(\*Partida\) [EnviarATodos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L822>)
 
 ```go
 func (p *Partida) EnviarATodos(mensaje mensajes.JsonData)
 ```
 
-### func \(\*Partida\) [EnviarCorreoFinPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L754>)
+EnviarATodos envía el mensaje pasado como parámetro a todos los usuarios conectados a la partida \`p\`\, por el websocket correspondiente\.
+
+### func \(\*Partida\) [EnviarCorreoFinPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L779>)
 
 ```go
 func (p *Partida) EnviarCorreoFinPartida(smtpServer, smtpPort, correo, clave string) error
 ```
 
-### func \(\*Partida\) [EnviarCorreoTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L732>)
+EnviarCorreoFinPartida envía un correo a todos los jugadores de la partida \`p\` que no estén conectados a ella desde ningún dispositivo y hayan indicado que quieren recibir las notificaciones por correo\. Para preservar la privacidad de los usuarios\, los destinatarios están ocultos y el resto no pueden ver su dirección de correo electrónico\. Este correo contiene el nombre de la partida y el del ganador\. Para enviar el correo utiliza el servidor\, dirección y contraseña indicados como parámetros\, y si no consigue enviarlo devuelve el error ocurrido\.
+
+### func \(\*Partida\) [EnviarCorreoTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L747>)
 
 ```go
 func (p *Partida) EnviarCorreoTurno(smtpServer, smtpPort, correo, clave string) error
 ```
 
-### func \(\*Partida\) [EnviarError](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L804>)
+EnviarCorreoTurno envía un correo al jugador al que le corresponde el turno en la partida \`p\` indicando el nombre de la partida\. Solo envía el correo si el usuario ha indicado que quiere recibir las notificaciones por correo y no está conectado a la partida desde ningún dispositivo\. Para enviar el correo utiliza el servidor\, dirección y contraseña indicados como parámetros\, y si no consigue enviarlo devuelve el error ocurrido\.
+
+### func \(\*Partida\) [EnviarError](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L835>)
 
 ```go
 func (p *Partida) EnviarError(idUsuario, code int, err string)
 ```
 
-### func \(\*Partida\) [EstaEnPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L297>)
+EnviarError envía un mensaje de error al usuario con el identificador global indicado\, por el websocket correspondiente en la partida \`p\`\.
+
+### func \(\*Partida\) [EstaEnPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L303>)
 
 ```go
 func (p *Partida) EstaEnPartida(idUsuario int) bool
@@ -342,15 +354,15 @@ func (p *Partida) EstaEnPartida(idUsuario int) bool
 
 EstaEnPartida devuelve si un jugador se encuentra en la partida o no\.
 
-### func \(\*Partida\) [ExpulsarDePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L273>)
+### func \(\*Partida\) [ExpulsarDePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L278>)
 
 ```go
 func (p *Partida) ExpulsarDePartida(idJugador int) error
 ```
 
-REQUIERE REVISION
+ExpulsarDePartida elimina de una partida sin empezar a un jugador que no sea el creador de la misma\, o marca como muerto a un jugador en una partida empezada\. Devuelve error si hay algún problema\.
 
-### func \(\*Partida\) [FinalizarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L715>)
+### func \(\*Partida\) [FinalizarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L721>)
 
 ```go
 func (p *Partida) FinalizarPartida() (mensajes.JsonData, int, error)
@@ -366,7 +378,7 @@ func (p *Partida) IniciarPartida(idUsuario int) error
 
 Inicia la partida\, devuelve error en caso de no poder hacerlo\.
 
-### func \(\*Partida\) [JugadoresRestantes](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L700>)
+### func \(\*Partida\) [JugadoresRestantes](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L706>)
 
 ```go
 func (p *Partida) JugadoresRestantes() int
@@ -374,7 +386,7 @@ func (p *Partida) JugadoresRestantes() int
 
 JugadoresRestantes devuelve el número de jugadores que quedan en la partida\.
 
-### func \(\*Partida\) [Movimiento](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L541>)
+### func \(\*Partida\) [Movimiento](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L547>)
 
 ```go
 func (p *Partida) Movimiento(idOrigen, idDestino, idJugador, tropas int) mensajes.JsonData
@@ -382,7 +394,7 @@ func (p *Partida) Movimiento(idOrigen, idDestino, idJugador, tropas int) mensaje
 
 Movimiento mueve tropas entre los territorios indicados y devuelve un json con el estado de los territorios después del movimiento\. Si ocurre algún error lo devuelve en formato json\.
 
-### func \(\*Partida\) [ObtenerPosicionJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L630>)
+### func \(\*Partida\) [ObtenerPosicionJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L636>)
 
 ```go
 func (p *Partida) ObtenerPosicionJugador(id int) int
@@ -390,7 +402,7 @@ func (p *Partida) ObtenerPosicionJugador(id int) int
 
 ObtenerPosicionJugador devuelve el identificador dentro de la partida del jugador indicado\. Si no está en la partida\, devuelve \-1\.
 
-### func \(\*Partida\) [PasarTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L643>)
+### func \(\*Partida\) [PasarTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L649>)
 
 ```go
 func (p *Partida) PasarTurno() mensajes.JsonData
@@ -398,7 +410,7 @@ func (p *Partida) PasarTurno() mensajes.JsonData
 
 PasarTurno avanza de turno la partida y asigna los refuerzos que le corresponden al siguiente jugador\.
 
-### func \(\*Partida\) [Refuerzo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L366>)
+### func \(\*Partida\) [Refuerzo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L372>)
 
 ```go
 func (p *Partida) Refuerzo(idDestino, idJugador, refuerzos int) mensajes.JsonData
