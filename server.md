@@ -9,43 +9,104 @@ import "PS_Risk_server/server"
 ## Index
 
 - [type Servidor](<#type-servidor>)
-  - [func NuevoServidor(p, bbdd string) (*Servidor, error)](<#func-nuevoservidor>)
+  - [func NuevoServidor(p, bbdd, smtpServer, smtpPort, mail, mailPass string) (*Servidor, error)](<#func-nuevoservidor>)
+  - [func NuevoServidorConTest(p, bbdd, smtpServer, smtpPort, mail, mailPass string) (*Servidor, error)](<#func-nuevoservidorcontest>)
   - [func (s *Servidor) Iniciar() error](<#func-servidor-iniciar>)
+  - [func (s *Servidor) RestaurarPartidas() error](<#func-servidor-restaurarpartidas>)
+- [type TTLmap](<#type-ttlmap>)
+  - [func CrearTTLmap(ttl int) *TTLmap](<#func-crearttlmap>)
+  - [func (m *TTLmap) ConsumirToken(t string) (int, error)](<#func-ttlmap-consumirtoken>)
+  - [func (m *TTLmap) NuevoToken(id int) (string, error)](<#func-ttlmap-nuevotoken>)
 
 
-## type [Servidor](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L21-L30>)
+## type [Servidor](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L119-L134>)
 
 Servidor almacena los DAO\, la tienda\, las partidas y las salas activas\.
 
 ```go
 type Servidor struct {
     Puerto      string
+    SMTPserver  string
+    SMTPport    string
+    Correo      string
+    ClaveCorreo string
     UsuarioDAO  baseDatos.UsuarioDAO
     AmigosDAO   baseDatos.AmigosDAO
     TiendaDAO   baseDatos.TiendaDAO
     PartidasDAO baseDatos.PartidaDAO
     Tienda      baseDatos.Tienda
 
-    Partidas sync.Map
+    Partidas    sync.Map
+    Restablecer *TTLmap
     // contains filtered or unexported fields
 }
 ```
 
-### func [NuevoServidor](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L37>)
+### func [NuevoServidor](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L141>)
 
 ```go
-func NuevoServidor(p, bbdd string) (*Servidor, error)
+func NuevoServidor(p, bbdd, smtpServer, smtpPort, mail, mailPass string) (*Servidor, error)
 ```
 
 NuevoServidor crea un servidor\, establece una conexión con la base de datos postgreSQL\, crea los DAO que va a utilizar y carga la tienda de la base de datos\.
 
-### func \(\*Servidor\) [Iniciar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L62>)
+### func [NuevoServidorConTest](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L172>)
+
+```go
+func NuevoServidorConTest(p, bbdd, smtpServer, smtpPort, mail, mailPass string) (*Servidor, error)
+```
+
+NuevoServidor crea un servidor\, establece una conexión con la base de datos postgreSQL\, crea los DAO que va a utilizar y carga la tienda de la base de datos\, y habilita la opción de generar partidas para test\.
+
+### func \(\*Servidor\) [Iniciar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L203>)
 
 ```go
 func (s *Servidor) Iniciar() error
 ```
 
 Iniciar hace que el servidor empiece a atender las diferentes peticiones de los clientes\.
+
+### func \(\*Servidor\) [RestaurarPartidas](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/funcionesPartidas.go#L494>)
+
+```go
+func (s *Servidor) RestaurarPartidas() error
+```
+
+RestaurarPartidas carga de la base de datos todas las partidas empezadas y comienza a atenderlas de nuevo\. Devuelve error si ocurre alguno\.
+
+## type [TTLmap](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L41-L45>)
+
+TTLmap guarda los tokens de recuperación generados que aún son válidos y el tiempo de vida de un nuevo token\, y proporciona acceso thread\-safe a los tokens\. Solo permite tener un token asociado a un usuario cada vez\.
+
+```go
+type TTLmap struct {
+    // contains filtered or unexported fields
+}
+```
+
+### func [CrearTTLmap](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L52>)
+
+```go
+func CrearTTLmap(ttl int) *TTLmap
+```
+
+CrearTTLmap crea un nuevo TTLmap con el tiempo de vida por defecto indicado en minutos \(ttl\)\. Si un token supera este tiempo\, lo elimina del map\.
+
+### func \(\*TTLmap\) [ConsumirToken](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L105>)
+
+```go
+func (m *TTLmap) ConsumirToken(t string) (int, error)
+```
+
+ConsumirToken elimina de m el token indicado y devuelve el identificador del usuario asociado a él\. Devuelve error si no existe el token\.
+
+### func \(\*TTLmap\) [NuevoToken](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/server/server.go#L80>)
+
+```go
+func (m *TTLmap) NuevoToken(id int) (string, error)
+```
+
+NuevoToken genera y guarda un nuevo token de recuperación en m asociado al usuario id\. Devuelve este token\, o un error si ha ocurrido alguno\.
 
 
 

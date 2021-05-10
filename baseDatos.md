@@ -8,7 +8,6 @@ import "PS_Risk_server/baseDatos"
 
 ## Index
 
-- [Constants](<#constants>)
 - [func CrearBD(bbdd string) (*sql.DB, error)](<#func-crearbd>)
 - [func CrearBDLocal(bbdd string) (*sql.DB, error)](<#func-crearbdlocal>)
 - [type AmigosDAO](<#type-amigosdao>)
@@ -20,21 +19,49 @@ import "PS_Risk_server/baseDatos"
   - [func (dao *AmigosDAO) RechazarSolicitudAmistad(u Usuario, id int) mensajes.JsonData](<#func-amigosdao-rechazarsolicitudamistad>)
 - [type Jugador](<#type-jugador>)
   - [func CrearJugador(u Usuario) Jugador](<#func-crearjugador>)
+  - [func (j *Jugador) ActualizarJugador(u Usuario)](<#func-jugador-actualizarjugador>)
+- [type Mano](<#type-mano>)
+  - [func (m *Mano) Informar() string](<#func-mano-informar>)
+  - [func (m *Mano) Negociar() int](<#func-mano-negociar>)
+  - [func (m *Mano) Robar(c int)](<#func-mano-robar>)
 - [type Partida](<#type-partida>)
   - [func (p *Partida) AnularInicio()](<#func-partida-anularinicio>)
+  - [func (p *Partida) AsignarRefuerzos(id int)](<#func-partida-asignarrefuerzos>)
+  - [func (p *Partida) Ataque(idOrigen, idDestino, idJugador, atacantes int) mensajes.JsonData](<#func-partida-ataque>)
+  - [func (p *Partida) AvanzarFase(jugador int) mensajes.JsonData](<#func-partida-avanzarfase>)
   - [func (p *Partida) EntrarPartida(u Usuario, ws *websocket.Conn) error](<#func-partida-entrarpartida>)
+  - [func (p *Partida) Enviar(id int, mensaje mensajes.JsonData)](<#func-partida-enviar>)
+  - [func (p *Partida) EnviarATodos(mensaje mensajes.JsonData)](<#func-partida-enviaratodos>)
+  - [func (p *Partida) EnviarCorreoFinPartida(smtpServer, smtpPort, correo, clave string) error](<#func-partida-enviarcorreofinpartida>)
+  - [func (p *Partida) EnviarCorreoTurno(smtpServer, smtpPort, correo, clave string) error](<#func-partida-enviarcorreoturno>)
+  - [func (p *Partida) EnviarError(idUsuario, code int, err string)](<#func-partida-enviarerror>)
   - [func (p *Partida) EstaEnPartida(idUsuario int) bool](<#func-partida-estaenpartida>)
   - [func (p *Partida) ExpulsarDePartida(idJugador int) error](<#func-partida-expulsardepartida>)
+  - [func (p *Partida) FinalizarPartida() (mensajes.JsonData, int, error)](<#func-partida-finalizarpartida>)
   - [func (p *Partida) IniciarPartida(idUsuario int) error](<#func-partida-iniciarpartida>)
+  - [func (p *Partida) JugadoresRestantes() int](<#func-partida-jugadoresrestantes>)
+  - [func (p *Partida) Movimiento(idOrigen, idDestino, idJugador, tropas int) mensajes.JsonData](<#func-partida-movimiento>)
+  - [func (p *Partida) ObtenerPosicionJugador(id int) int](<#func-partida-obtenerposicionjugador>)
+  - [func (p *Partida) PasarTurno() mensajes.JsonData](<#func-partida-pasarturno>)
+  - [func (p *Partida) Refuerzo(idDestino, idJugador, refuerzos int) mensajes.JsonData](<#func-partida-refuerzo>)
+  - [func (p *Partida) Restaurar()](<#func-partida-restaurar>)
 - [type PartidaDAO](<#type-partidadao>)
   - [func NuevaPartidaDAO(bd *sql.DB) PartidaDAO](<#func-nuevapartidadao>)
   - [func (dao *PartidaDAO) AbandonarPartida(p *Partida, IdUsuario int) mensajes.JsonData](<#func-partidadao-abandonarpartida>)
+  - [func (dao *PartidaDAO) ActualizarPartida(p *Partida)](<#func-partidadao-actualizarpartida>)
+  - [func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida int, idUsuario int) error](<#func-partidadao-borrarnotificacionturno>)
   - [func (dao *PartidaDAO) BorrarPartida(p *Partida) error](<#func-partidadao-borrarpartida>)
   - [func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string,
     wsCreador *websocket.Conn) (*Partida, error)](<#func-partidadao-crearpartida>)
+  - [func (dao *PartidaDAO) EliminarSalas() error](<#func-partidadao-eliminarsalas>)
   - [func (dao *PartidaDAO) EntrarPartida(p *Partida, u Usuario, ws *websocket.Conn) mensajes.JsonData](<#func-partidadao-entrarpartida>)
   - [func (dao *PartidaDAO) IniciarPartida(p *Partida, idCreador int) mensajes.JsonData](<#func-partidadao-iniciarpartida>)
   - [func (dao *PartidaDAO) InvitarPartida(p *Partida, idCreador int, idInvitado int) error](<#func-partidadao-invitarpartida>)
+  - [func (dao *PartidaDAO) NotificarTurno(p *Partida)](<#func-partidadao-notificarturno>)
+  - [func (dao *PartidaDAO) ObtenerPartidas(u Usuario) ([]int, error)](<#func-partidadao-obtenerpartidas>)
+  - [func (dao *PartidaDAO) ObtenerPartidasEmpezadas() ([][]byte, error)](<#func-partidadao-obtenerpartidasempezadas>)
+  - [func (dao *PartidaDAO) ObtenerSalas() ([]int, error)](<#func-partidadao-obtenersalas>)
+  - [func (dao *PartidaDAO) RechazarPartida(idPartida int, u Usuario) error](<#func-partidadao-rechazarpartida>)
 - [type Territorio](<#type-territorio>)
 - [type Tienda](<#type-tienda>)
   - [func (t *Tienda) ObtenerPrecioAspecto(id int) (int, bool)](<#func-tienda-obtenerprecioaspecto>)
@@ -52,48 +79,19 @@ import "PS_Risk_server/baseDatos"
 - [type UsuarioDAO](<#type-usuariodao>)
   - [func NuevoUsuarioDAO(bd *sql.DB) UsuarioDAO](<#func-nuevousuariodao>)
   - [func (dao *UsuarioDAO) ActualizarUsuario(u Usuario) mensajes.JsonData](<#func-usuariodao-actualizarusuario>)
+  - [func (dao *UsuarioDAO) BorrarUsuario(u Usuario) error](<#func-usuariodao-borrarusuario>)
   - [func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string,
     recibeCorreos bool) (Usuario, error)](<#func-usuariodao-crearcuenta>)
   - [func (dao *UsuarioDAO) IncrementarRiskos(u *Usuario, r int) error](<#func-usuariodao-incrementarriskos>)
   - [func (dao *UsuarioDAO) IniciarSesionCorreo(correo, clave string) (Usuario, error)](<#func-usuariodao-iniciarsesioncorreo>)
   - [func (dao *UsuarioDAO) IniciarSesionNombre(nombre, clave string) (Usuario, error)](<#func-usuariodao-iniciarsesionnombre>)
+  - [func (dao *UsuarioDAO) ObtenerId(correo string) (int, error)](<#func-usuariodao-obtenerid>)
   - [func (dao *UsuarioDAO) ObtenerNotificaciones(u Usuario) mensajes.JsonData](<#func-usuariodao-obtenernotificaciones>)
   - [func (dao *UsuarioDAO) ObtenerUsuario(id int, clave string) (Usuario, error)](<#func-usuariodao-obtenerusuario>)
   - [func (dao *UsuarioDAO) ObtenerUsuarioId(id int) (Usuario, error)](<#func-usuariodao-obtenerusuarioid>)
 
 
-## Constants
-
-Códigos de error posibles
-
-```go
-const (
-    NoError                     = 0
-    ErrorIniciarTransaccion     = iota
-    ErrorCrearCuenta            = iota
-    ErrorLeerAspectosTienda     = iota
-    ErrorLeerIconosTienda       = iota
-    ErrorTipoIncorrecto         = iota
-    ErrorBusquedaUsuario        = iota
-    ErrorModificarUsuario       = iota
-    ErrorIniciarSesion          = iota
-    ErrorCampoIncorrecto        = iota
-    ErrorUsuarioIncorrecto      = iota
-    ErrorEliminarAmigo          = iota
-    ErrorAceptarAmigo           = iota
-    ErrorRechazarAmigo          = iota
-    ErrorNotificaciones         = iota
-    ErrorLeerAmigos             = iota
-    ErrorNombreUsuario          = iota
-    ErrorEnviarSolicitudAmistad = iota
-    ErrorAmistadDuplicada       = iota
-    ErrorIniciarPartida         = iota
-    ErrorUnirsePartida          = iota
-    ErrorFaltaPermisoUnirse     = iota
-)
-```
-
-## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L42>)
+## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L24>)
 
 ```go
 func CrearBD(bbdd string) (*sql.DB, error)
@@ -101,7 +99,7 @@ func CrearBD(bbdd string) (*sql.DB, error)
 
 CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\.
 
-## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L57>)
+## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L39>)
 
 ```go
 func CrearBDLocal(bbdd string) (*sql.DB, error)
@@ -109,7 +107,7 @@ func CrearBDLocal(bbdd string) (*sql.DB, error)
 
 CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\, indicando la ruta a los scripts relativa a los ficheros de test\.
 
-## type [AmigosDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L13-L15>)
+## type [AmigosDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L16-L18>)
 
 AmigosDAO permite modificar las tablas de amigos y solicitudes de amistad en la base de datos\.
 
@@ -119,7 +117,7 @@ type AmigosDAO struct {
 }
 ```
 
-### func [NuevoAmigosDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L20>)
+### func [NuevoAmigosDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L23>)
 
 ```go
 func NuevoAmigosDAO(bd *sql.DB) AmigosDAO
@@ -127,7 +125,7 @@ func NuevoAmigosDAO(bd *sql.DB) AmigosDAO
 
 NuevoAmigosDAO crea un DAO para gestionar relaciones de amistad entre usuarios\.
 
-### func \(\*AmigosDAO\) [AceptarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L119>)
+### func \(\*AmigosDAO\) [AceptarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L123>)
 
 ```go
 func (dao *AmigosDAO) AceptarSolicitudAmistad(u Usuario, id int) mensajes.JsonData
@@ -135,7 +133,7 @@ func (dao *AmigosDAO) AceptarSolicitudAmistad(u Usuario, id int) mensajes.JsonDa
 
 AceptarSolicitudAmistad añade en la base de datos una relación de amistad entre los usuarios indicados y elimina la solicitud de amistad\. Si el usuario que acepta también le había enviado una solicitud de amistad al otro usuario\, esta segunda solicitud también se elimina\. Devuelve en formato json el error ocurrido o la ausencia de errores\.
 
-### func \(\*AmigosDAO\) [EliminarAmigo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L65>)
+### func \(\*AmigosDAO\) [EliminarAmigo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L69>)
 
 ```go
 func (dao *AmigosDAO) EliminarAmigo(u Usuario, id int) mensajes.JsonData
@@ -143,7 +141,7 @@ func (dao *AmigosDAO) EliminarAmigo(u Usuario, id int) mensajes.JsonData
 
 EliminarAmigo borra de la base de datos la relación de amistad entre los usuarios indicados\. Devuelve en formato json el error ocurrido o la ausencia de errores\.
 
-### func \(\*AmigosDAO\) [EnviarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L193>)
+### func \(\*AmigosDAO\) [EnviarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L197>)
 
 ```go
 func (dao *AmigosDAO) EnviarSolicitudAmistad(u Usuario, amigo string) mensajes.JsonData
@@ -151,7 +149,7 @@ func (dao *AmigosDAO) EnviarSolicitudAmistad(u Usuario, amigo string) mensajes.J
 
 EnviarSolicitudAmistad guarda en la base de datos una solicitud de amistad enviada por u al usuario de nombre amigo\. Devuelve en formato json el error ocurrido o la ausencia de errores\.
 
-### func \(\*AmigosDAO\) [ObtenerAmigos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L43>)
+### func \(\*AmigosDAO\) [ObtenerAmigos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L47>)
 
 ```go
 func (dao *AmigosDAO) ObtenerAmigos(u Usuario) mensajes.JsonData
@@ -159,7 +157,7 @@ func (dao *AmigosDAO) ObtenerAmigos(u Usuario) mensajes.JsonData
 
 ObtenerAmigos devuelve la lista de amigos en formato json del usuario indicado\. Si ocurre algún error devuelve el error en formato json\.
 
-### func \(\*AmigosDAO\) [RechazarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L172>)
+### func \(\*AmigosDAO\) [RechazarSolicitudAmistad](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L176>)
 
 ```go
 func (dao *AmigosDAO) RechazarSolicitudAmistad(u Usuario, id int) mensajes.JsonData
@@ -167,21 +165,24 @@ func (dao *AmigosDAO) RechazarSolicitudAmistad(u Usuario, id int) mensajes.JsonD
 
 RechazarSolicitudAmistad elimina la notificación de solicitud de amistad entre los usuarios indicados sin añadirlos como amigos en la base de datos\. Devuelve en formato json el error ocurrido o la ausencia de errores\.
 
-## type [Jugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L26-L32>)
+## type [Jugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L37-L46>)
 
 Jugador almacena datos reducidos de un usuario\.
 
 ```go
 type Jugador struct {
-    Id        int    `mapstructure:"id" json:"id"`
-    Nombre    string `mapstructure:"nombre" json:"nombre"`
-    Icono     int    `mapstructure:"icono" json:"icono"`
-    Aspecto   int    `mapstructure:"aspecto" json:"aspecto"`
-    SigueVivo bool   `mapstructure:"sigueVivo" json:"sigueVivo"`
+    Id             int    `json:"id"`
+    Correo         string `json:"-"`
+    Nombre         string `json:"nombre"`
+    Icono          int    `json:"icono"`
+    Aspecto        int    `json:"aspecto"`
+    SigueVivo      bool   `json:"sigueVivo"`
+    Refuerzos      int    `json:"refuerzos"`
+    NumTerritorios int    `json:"numTerritorios"`
 }
 ```
 
-### func [CrearJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L37>)
+### func [CrearJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L51>)
 
 ```go
 func CrearJugador(u Usuario) Jugador
@@ -189,32 +190,83 @@ func CrearJugador(u Usuario) Jugador
 
 CrearJugador crea un jugador mediante los datos de un usuario\.
 
-## type [Partida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L56-L68>)
+### func \(\*Jugador\) [ActualizarJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L76>)
+
+```go
+func (j *Jugador) ActualizarJugador(u Usuario)
+```
+
+ActualizarJugador actualiza los datos del jugador indicado para que coincidan con los de u\.
+
+## type [Mano](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L95-L99>)
+
+Mano almacena la cantidad de cartas de refuerzo de cada tipo que tiene un jugador\.
+
+```go
+type Mano struct {
+    Infanteria int `json:"infanteria"`
+    Caballeria int `json:"caballeria"`
+    Artilleria int `json:"artilleria"`
+}
+```
+
+### func \(\*Mano\) [Informar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L105>)
+
+```go
+func (m *Mano) Informar() string
+```
+
+Informar devuelve un mensaje indicando cuántos refuerzos extra se consiguen por sets de cartas\, o una cadena vacía si no se consiguen refuerzos extra\.
+
+### func \(\*Mano\) [Negociar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L126>)
+
+```go
+func (m *Mano) Negociar() int
+```
+
+Negociar intercambia 3 cartas de la mano por tropas de refuerzo extra\, siempre de la forma que más tropas proporciona\, y devuelve cuántas tropas se consiguen\.
+
+### func \(\*Mano\) [Robar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L151>)
+
+```go
+func (m *Mano) Robar(c int)
+```
+
+Robar añade una carta del tipo indicado a la mano\.
+
+## type [Partida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L171-L188>)
 
 Partida almacena los datos relativos a una partida\. Una partida sin iniciar es una sala de espera\.
 
+```
 Las etiquetas `mapstructure` son para codificar los datos que se envian a través de
 los websockets.
 
 Las etiquetas `json` son para codificar los datos que se guardan en la base de datos.
+```
 
 ```go
 type Partida struct {
-    IdPartida   int                                  `mapstructure:"idPartida" json:"idPartida"`
-    IdCreador   int                                  `mapstructure:"-" json:"idCreador"`
-    TiempoTurno int                                  `mapstructure:"tiempoTurno" json:"tiempoTurno"`
-    TurnoActual int                                  `mapstructure:"turnoActual,omitempty" json:"turnoActual"`
-    Fase        int                                  `mapstructure:"fase,omitempty" json:"fase"`
-    Nombre      string                               `mapstructure:"nombrePartida" json:"nombrePartida"`
-    Empezada    bool                                 `mapstructure:"-" json:"empezada"`
-    Territorios []Territorio                         `mapstructure:"territorios,omitempty" json:"territorios"`
-    Jugadores   []Jugador                            `mapstructure:"jugadores" json:"jugadores"`
-    Conexiones  sync.Map                             `mapstructure:"-" json:"-"`
-    Mensajes    chan mensajesInternos.MensajePartida `mapstructure:"-" json:"-"`
+    IdPartida           int                                  `mapstructure:"idPartida" json:"idPartida"`
+    IdCreador           int                                  `mapstructure:"-" json:"idCreador"`
+    TiempoTurno         int                                  `mapstructure:"tiempoTurno" json:"tiempoTurno"`
+    TurnoActual         int                                  `mapstructure:"turnoActual,omitempty" json:"turnoActual"`
+    TurnoJugador        int                                  `mapstructure:"turnoJugador" json:"turnoJugador"`
+    Fase                int                                  `mapstructure:"fase,omitempty" json:"fase"`
+    Nombre              string                               `mapstructure:"nombrePartida" json:"nombrePartida"`
+    Empezada            bool                                 `mapstructure:"-" json:"empezada"`
+    Territorios         []Territorio                         `mapstructure:"territorios,omitempty" json:"territorios"`
+    Jugadores           []Jugador                            `mapstructure:"jugadores" json:"jugadores"`
+    Conexiones          sync.Map                             `mapstructure:"-" json:"-"`
+    Mensajes            chan mensajesInternos.MensajePartida `mapstructure:"-" json:"-"`
+    UltimoTurno         string                               `mapstructure:"ultimoTurno,omitempty" json:"-"`
+    MovimientoRealizado bool                                 `mapstructure:"movimientoRealizado" json:"movimientoRealizado"`
+    CartaEntregada      bool                                 `mapstructure:"-" json:"cartaEntregada"`
+    Cartas              []Mano                               `mapstructure:"-" json:"cartas"`
 }
 ```
 
-### func \(\*Partida\) [AnularInicio](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L113>)
+### func \(\*Partida\) [AnularInicio](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L244>)
 
 ```go
 func (p *Partida) AnularInicio()
@@ -222,7 +274,31 @@ func (p *Partida) AnularInicio()
 
 AnularInicio anula el inicio de una partida\.
 
-### func \(\*Partida\) [EntrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L122>)
+### func \(\*Partida\) [AsignarRefuerzos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L603>)
+
+```go
+func (p *Partida) AsignarRefuerzos(id int)
+```
+
+AsignarRefuerzos calcula la cantidad de refuerzos que le corresponden al jugador indicado según el estado de la partida y se los asigna\.
+
+### func \(\*Partida\) [Ataque](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L405>)
+
+```go
+func (p *Partida) Ataque(idOrigen, idDestino, idJugador, atacantes int) mensajes.JsonData
+```
+
+Ataque realiza un ataque entre los territorios indicados y devuelve un json con el estado de los territorios involucrados después del ataque y los valores obtenidos en los dados\. Si ocurre algún error lo devuelve en formato json\.
+
+### func \(\*Partida\) [AvanzarFase](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L668>)
+
+```go
+func (p *Partida) AvanzarFase(jugador int) mensajes.JsonData
+```
+
+AvanzarFase avanza la fase en la que se encuentra el jugador y devuelve un json de confirmación\. Si ocurre algún error lo devuelve en formato json\.
+
+### func \(\*Partida\) [EntrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L254>)
 
 ```go
 func (p *Partida) EntrarPartida(u Usuario, ws *websocket.Conn) error
@@ -230,7 +306,37 @@ func (p *Partida) EntrarPartida(u Usuario, ws *websocket.Conn) error
 
 EntrarPartida añade un usuario a la partida\. Devuelve error en caso de no poder hacerlo\.
 
-### func \(\*Partida\) [EstaEnPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L165>)
+### func \(\*Partida\) [Enviar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L811>)
+
+```go
+func (p *Partida) Enviar(id int, mensaje mensajes.JsonData)
+```
+
+### func \(\*Partida\) [EnviarATodos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L795>)
+
+```go
+func (p *Partida) EnviarATodos(mensaje mensajes.JsonData)
+```
+
+### func \(\*Partida\) [EnviarCorreoFinPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L754>)
+
+```go
+func (p *Partida) EnviarCorreoFinPartida(smtpServer, smtpPort, correo, clave string) error
+```
+
+### func \(\*Partida\) [EnviarCorreoTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L732>)
+
+```go
+func (p *Partida) EnviarCorreoTurno(smtpServer, smtpPort, correo, clave string) error
+```
+
+### func \(\*Partida\) [EnviarError](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L804>)
+
+```go
+func (p *Partida) EnviarError(idUsuario, code int, err string)
+```
+
+### func \(\*Partida\) [EstaEnPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L297>)
 
 ```go
 func (p *Partida) EstaEnPartida(idUsuario int) bool
@@ -238,7 +344,7 @@ func (p *Partida) EstaEnPartida(idUsuario int) bool
 
 EstaEnPartida devuelve si un jugador se encuentra en la partida o no\.
 
-### func \(\*Partida\) [ExpulsarDePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L141>)
+### func \(\*Partida\) [ExpulsarDePartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L273>)
 
 ```go
 func (p *Partida) ExpulsarDePartida(idJugador int) error
@@ -246,7 +352,15 @@ func (p *Partida) ExpulsarDePartida(idJugador int) error
 
 REQUIERE REVISION
 
-### func \(\*Partida\) [IniciarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L73>)
+### func \(\*Partida\) [FinalizarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L715>)
+
+```go
+func (p *Partida) FinalizarPartida() (mensajes.JsonData, int, error)
+```
+
+FinalizarPartida devuelve el mensaje de fin y el identificador de usuario del ganador\, si se puede acabar la partida\. En caso contrario\, devuelve el error ocurrido\.
+
+### func \(\*Partida\) [IniciarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L200>)
 
 ```go
 func (p *Partida) IniciarPartida(idUsuario int) error
@@ -254,7 +368,55 @@ func (p *Partida) IniciarPartida(idUsuario int) error
 
 Inicia la partida\, devuelve error en caso de no poder hacerlo\.
 
-## type [PartidaDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L35-L37>)
+### func \(\*Partida\) [JugadoresRestantes](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L700>)
+
+```go
+func (p *Partida) JugadoresRestantes() int
+```
+
+JugadoresRestantes devuelve el número de jugadores que quedan en la partida\.
+
+### func \(\*Partida\) [Movimiento](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L541>)
+
+```go
+func (p *Partida) Movimiento(idOrigen, idDestino, idJugador, tropas int) mensajes.JsonData
+```
+
+Movimiento mueve tropas entre los territorios indicados y devuelve un json con el estado de los territorios después del movimiento\. Si ocurre algún error lo devuelve en formato json\.
+
+### func \(\*Partida\) [ObtenerPosicionJugador](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L630>)
+
+```go
+func (p *Partida) ObtenerPosicionJugador(id int) int
+```
+
+ObtenerPosicionJugador devuelve el identificador dentro de la partida del jugador indicado\. Si no está en la partida\, devuelve \-1\.
+
+### func \(\*Partida\) [PasarTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L643>)
+
+```go
+func (p *Partida) PasarTurno() mensajes.JsonData
+```
+
+PasarTurno avanza de turno la partida y asigna los refuerzos que le corresponden al siguiente jugador\.
+
+### func \(\*Partida\) [Refuerzo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L366>)
+
+```go
+func (p *Partida) Refuerzo(idDestino, idJugador, refuerzos int) mensajes.JsonData
+```
+
+Refuerzo coloca tropas de un jugador en un territorio y devuelve un json con el estado en el que ha quedado el territorio y un campo "\_tipoMensaje"\. Si ocurre algún error lo devuelve en formato json\.
+
+### func \(\*Partida\) [Restaurar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L235>)
+
+```go
+func (p *Partida) Restaurar()
+```
+
+Restaurar da un valor a los atributos de p que no se guardan en la base de datos\, y cambia el momento de inicio del último turno por el momento actual para evitar que haya jugadores que pierdan su turno por una caída del servidor\.
+
+## type [PartidaDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L49-L51>)
 
 PartidaDAO permite modificar la tabla de partidas y sus relacionadas en la base de datos\.
 
@@ -264,7 +426,7 @@ type PartidaDAO struct {
 }
 ```
 
-### func [NuevaPartidaDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L42>)
+### func [NuevaPartidaDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L56>)
 
 ```go
 func NuevaPartidaDAO(bd *sql.DB) PartidaDAO
@@ -272,7 +434,7 @@ func NuevaPartidaDAO(bd *sql.DB) PartidaDAO
 
 NuevaPartidaDAO crea un DAO para partidas\.
 
-### func \(\*PartidaDAO\) [AbandonarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L207>)
+### func \(\*PartidaDAO\) [AbandonarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L287>)
 
 ```go
 func (dao *PartidaDAO) AbandonarPartida(p *Partida, IdUsuario int) mensajes.JsonData
@@ -280,7 +442,23 @@ func (dao *PartidaDAO) AbandonarPartida(p *Partida, IdUsuario int) mensajes.Json
 
 AbandonarPartida elimina a un jugador de la partida\, este no puede ser el creador de la misma\. Devuelve el estado de la partida o un error\, en caso de que no se haya podido borrar\, en formato json\.
 
-### func \(\*PartidaDAO\) [BorrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L228>)
+### func \(\*PartidaDAO\) [ActualizarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L372>)
+
+```go
+func (dao *PartidaDAO) ActualizarPartida(p *Partida)
+```
+
+ActualizarPartida guarda en la base de datos el estado en que se encuentra la partida actualmente\.
+
+### func \(\*PartidaDAO\) [BorrarNotificacionTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L356>)
+
+```go
+func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida int, idUsuario int) error
+```
+
+BorrarNotificacionTurno elimina de la base de datos la notificación que indica que es el turno del jugador indicado en la partida indicada\. Devuelve el error ocurrido\, o nil si se ha podido eliminar correctamente\.
+
+### func \(\*PartidaDAO\) [BorrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L308>)
 
 ```go
 func (dao *PartidaDAO) BorrarPartida(p *Partida) error
@@ -288,23 +466,32 @@ func (dao *PartidaDAO) BorrarPartida(p *Partida) error
 
 BorrarPartida borra una partida de la base de datos\. Devuelve un error si no se ha podido borrar\.
 
-### func \(\*PartidaDAO\) [CrearPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L50-L51>)
+### func \(\*PartidaDAO\) [CrearPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L64-L65>)
 
 ```go
-func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string, wsCreador *websocket.Conn) (*Partida, error)
+func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string,
+    wsCreador *websocket.Conn) (*Partida, error)
 ```
 
 CrearPartida crea una partida y la guarda en la base de datos\. Devuelve error en caso de que no se haya podido crear\.
 
-### func \(\*PartidaDAO\) [EntrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L174>)
+### func \(\*PartidaDAO\) [EliminarSalas](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L381>)
+
+```go
+func (dao *PartidaDAO) EliminarSalas() error
+```
+
+EliminarSalas borra de la base de datos todas las partidas que no están empezadas\.
+
+### func \(\*PartidaDAO\) [EntrarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L229>)
 
 ```go
 func (dao *PartidaDAO) EntrarPartida(p *Partida, u Usuario, ws *websocket.Conn) mensajes.JsonData
 ```
 
-EntrarPartida comprueba en la base de datos si un usuario está invitado a una partida y en caso de que lo esté lo añade a la partida\. Devuelve el estado de la partida o un error\, en caso de que no se haya podido añadir\, en formato json\.
+EntrarPartida añade un usuario a una partida y borra la invitación\. Devuelve el estado de la partida o un error\, en caso de que no se haya podido añadir o no existiera la invitación\, en formato json\.
 
-### func \(\*PartidaDAO\) [IniciarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L85>)
+### func \(\*PartidaDAO\) [IniciarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L119>)
 
 ```go
 func (dao *PartidaDAO) IniciarPartida(p *Partida, idCreador int) mensajes.JsonData
@@ -312,7 +499,7 @@ func (dao *PartidaDAO) IniciarPartida(p *Partida, idCreador int) mensajes.JsonDa
 
 IniciarPartida guarda en la base de datos que la partida se ha iniciado y elimina todas las invitaciones a la partida\. Devuelve el estado de la partida o un error\, en caso de que no se haya podido iniciar\, en formato json\.
 
-### func \(\*PartidaDAO\) [InvitarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L142>)
+### func \(\*PartidaDAO\) [InvitarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L189>)
 
 ```go
 func (dao *PartidaDAO) InvitarPartida(p *Partida, idCreador int, idInvitado int) error
@@ -320,14 +507,55 @@ func (dao *PartidaDAO) InvitarPartida(p *Partida, idCreador int, idInvitado int)
 
 InvitarPartida guarda en la base de datos que un jugador ha sido invitado a una partida\. Devuelve error en caso de que no se pueda completar la invitación\.
 
-## type [Territorio](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L18-L21>)
+### func \(\*PartidaDAO\) [NotificarTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L343>)
+
+```go
+func (dao *PartidaDAO) NotificarTurno(p *Partida)
+```
+
+NotificarTurno guarda en la base de datos de quién es el turno actual en la partida\, y borra la notificación del turno anterior si existía\.
+
+### func \(\*PartidaDAO\) [ObtenerPartidas](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L317>)
+
+```go
+func (dao *PartidaDAO) ObtenerPartidas(u Usuario) ([]int, error)
+```
+
+ObtenerPartidas obtiene los identificadores de las partidas que juega un usuario\. Devuelve un error si no se han podido obtener\.
+
+### func \(\*PartidaDAO\) [ObtenerPartidasEmpezadas](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L391>)
+
+```go
+func (dao *PartidaDAO) ObtenerPartidasEmpezadas() ([][]byte, error)
+```
+
+ObtenerPartidasEmpezadas devuelve un slice con el estado en formato json \(slice de bytes\) de cada partida empezada que hay en la base de datos\. Devuelve error si hay algún problema\.
+
+### func \(\*PartidaDAO\) [ObtenerSalas](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L413>)
+
+```go
+func (dao *PartidaDAO) ObtenerSalas() ([]int, error)
+```
+
+ObtenerSalas devuelve una lista con los identificadores de todas las partidas sin empezar que hay guardadas en la base de datos\. Devuelve error si hay algún problema\.
+
+### func \(\*PartidaDAO\) [RechazarPartida](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L265>)
+
+```go
+func (dao *PartidaDAO) RechazarPartida(idPartida int, u Usuario) error
+```
+
+RechazarPartida borra una invitación a una partida para un usuario sin añadirlo a ella\. Devuelve error si no se ha podido eliminar la invitación\.
+
+## type [Territorio](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L28-L32>)
 
 Territorio almacena los datos de un territorio\.
 
 ```go
 type Territorio struct {
-    IdJugador int `mapstructure:"idJugador" json:"idJugador"`
-    NumTropas int `mapstructure:"numTropas" json:"numTropas"`
+    IdTerritorio int `mapstructure:"id" json:"id"`
+    IdJugador    int `mapstructure:"jugador" json:"jugador"`
+    NumTropas    int `mapstructure:"tropas" json:"tropas"`
 }
 ```
 
@@ -447,7 +675,7 @@ ToJSON devuelve el usuario en formato JSON\.
 CAMBIAR PARA USAR EL MAP ENCODER
 ```
 
-## type [UsuarioDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L56-L58>)
+## type [UsuarioDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L68-L70>)
 
 UsuarioDAO permite modificar y leer las tablas de usuario y relacionadas\.
 
@@ -457,7 +685,7 @@ type UsuarioDAO struct {
 }
 ```
 
-### func [NuevoUsuarioDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L63>)
+### func [NuevoUsuarioDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L75>)
 
 ```go
 func NuevoUsuarioDAO(bd *sql.DB) UsuarioDAO
@@ -465,7 +693,7 @@ func NuevoUsuarioDAO(bd *sql.DB) UsuarioDAO
 
 NuevoUsuarioDAO crea un UsuarioDAO\.
 
-### func \(\*UsuarioDAO\) [ActualizarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L225>)
+### func \(\*UsuarioDAO\) [ActualizarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L293>)
 
 ```go
 func (dao *UsuarioDAO) ActualizarUsuario(u Usuario) mensajes.JsonData
@@ -473,15 +701,24 @@ func (dao *UsuarioDAO) ActualizarUsuario(u Usuario) mensajes.JsonData
 
 ActualizarUsuario modifica en la base de datos un usuario\. Si se modifica correctamente\, devuelve error con código NoError en formato json\. En caso contrario devuelve el error ocurrido en el mismo formato\.
 
-### func \(\*UsuarioDAO\) [CrearCuenta](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L72-L73>)
+### func \(\*UsuarioDAO\) [BorrarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L428>)
 
 ```go
-func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string, recibeCorreos bool) (Usuario, error)
+func (dao *UsuarioDAO) BorrarUsuario(u Usuario) error
+```
+
+BorrarUsuario elimina de la base de datos el usuario indicado\. Si ha ocurrido algún error lo devuelve\.
+
+### func \(\*UsuarioDAO\) [CrearCuenta](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L84-L85>)
+
+```go
+func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string,
+    recibeCorreos bool) (Usuario, error)
 ```
 
 CrearCuenta crea una cuenta de usuario en la base de datos y devuelve el usuario creado\. Devuelve error en caso de no poder crearla\.
 
-### func \(\*UsuarioDAO\) [IncrementarRiskos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L257>)
+### func \(\*UsuarioDAO\) [IncrementarRiskos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L357>)
 
 ```go
 func (dao *UsuarioDAO) IncrementarRiskos(u *Usuario, r int) error
@@ -489,7 +726,7 @@ func (dao *UsuarioDAO) IncrementarRiskos(u *Usuario, r int) error
 
 IncrementarRiskos de un usuario en r\. Devuelve error en caso de no poder hacerlo\.
 
-### func \(\*UsuarioDAO\) [IniciarSesionCorreo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L151>)
+### func \(\*UsuarioDAO\) [IniciarSesionCorreo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L198>)
 
 ```go
 func (dao *UsuarioDAO) IniciarSesionCorreo(correo, clave string) (Usuario, error)
@@ -497,7 +734,7 @@ func (dao *UsuarioDAO) IniciarSesionCorreo(correo, clave string) (Usuario, error
 
 IniciarSesionNombre devuelve los datos de un usuario que use el correo y clave pasados como parámetros\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [IniciarSesionNombre](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L126>)
+### func \(\*UsuarioDAO\) [IniciarSesionNombre](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L164>)
 
 ```go
 func (dao *UsuarioDAO) IniciarSesionNombre(nombre, clave string) (Usuario, error)
@@ -505,7 +742,15 @@ func (dao *UsuarioDAO) IniciarSesionNombre(nombre, clave string) (Usuario, error
 
 IniciarSesionNombre devuelve los datos de un usuario que use el nombre y clave pasados como parámetros\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [ObtenerNotificaciones](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L270>)
+### func \(\*UsuarioDAO\) [ObtenerId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L438>)
+
+```go
+func (dao *UsuarioDAO) ObtenerId(correo string) (int, error)
+```
+
+ObtenerId devuelve el identificador numérico en la base de datos del usuario que tiene el correo indicado\. Devuelve error si no existe el usuario o hay algún problema\.
+
+### func \(\*UsuarioDAO\) [ObtenerNotificaciones](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L370>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerNotificaciones(u Usuario) mensajes.JsonData
@@ -513,15 +758,15 @@ func (dao *UsuarioDAO) ObtenerNotificaciones(u Usuario) mensajes.JsonData
 
 ObtenerNotificaciones devuelve las notificaciones en formato json de un usuario\. Si no puede obtener las notificaciones devuelve error en formato json\.
 
-### func \(\*UsuarioDAO\) [ObtenerUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L176>)
+### func \(\*UsuarioDAO\) [ObtenerUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L226>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerUsuario(id int, clave string) (Usuario, error)
 ```
 
-ObtenerUsuario devuelve los datos de un usuario que tenga el id y la clave pasados como parametros en la base de datos\. Si no existe devuelve error\.
+ObtenerUsuario devuelve los datos de un usuario que tenga el id y la clave pasados como parámetros en la base de datos\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [ObtenerUsuarioId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L201>)
+### func \(\*UsuarioDAO\) [ObtenerUsuarioId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L260>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerUsuarioId(id int) (Usuario, error)
