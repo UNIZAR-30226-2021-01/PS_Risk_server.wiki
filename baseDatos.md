@@ -8,7 +8,7 @@ import "PS_Risk_server/baseDatos"
 
 ## Index
 
-- [func CrearBD(bbdd string) (*sql.DB, error)](<#func-crearbd>)
+- [func CrearBD(bbdd string, crearCuentasTest bool) (*sql.DB, error)](<#func-crearbd>)
 - [func CrearBDLocal(bbdd string) (*sql.DB, error)](<#func-crearbdlocal>)
 - [type AmigosDAO](<#type-amigosdao>)
   - [func NuevoAmigosDAO(bd *sql.DB) AmigosDAO](<#func-nuevoamigosdao>)
@@ -91,21 +91,21 @@ import "PS_Risk_server/baseDatos"
   - [func (dao *UsuarioDAO) ObtenerUsuarioId(id int) (Usuario, error)](<#func-usuariodao-obtenerusuarioid>)
 
 
-## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L24>)
+## func [CrearBD](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L26>)
 
 ```go
-func CrearBD(bbdd string) (*sql.DB, error)
+func CrearBD(bbdd string, crearCuentasTest bool) (*sql.DB, error)
 ```
 
-CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\.
+CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\. Si crearCuentasTest es true\, crea algunas cuentas de usuario\. Si ocurre algún error al abrir la conexión con la base de datos\, lo devuelve\.
 
-## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L39>)
+## func [CrearBDLocal](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/BD.go#L45>)
 
 ```go
 func CrearBDLocal(bbdd string) (*sql.DB, error)
 ```
 
-CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\, indicando la ruta a los scripts relativa a los ficheros de test\.
+CrearBD abre una conexión a la base de datos bbdd\, borra el contenido actual y crea de nuevo las tablas\, indicando la ruta a los scripts relativa a los ficheros de test\. Si ocurre algún error al abrir la conexión con la base de datos\, lo devuelve\.
 
 ## type [AmigosDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/amigosDAO.go#L16-L18>)
 
@@ -238,12 +238,10 @@ Robar añade una carta del tipo indicado a la mano\.
 
 Partida almacena los datos relativos a una partida\. Una partida sin iniciar es una sala de espera\.
 
-```
 Las etiquetas `mapstructure` son para codificar los datos que se envian a través de
 los websockets.
 
 Las etiquetas `json` son para codificar los datos que se guardan en la base de datos.
-```
 
 ```go
 type Partida struct {
