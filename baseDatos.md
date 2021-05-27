@@ -32,7 +32,7 @@ El paquete baseDatos proporciona funciones y tipos de datos para acceder a la ba
   - [func (p *Partida) Ataque(idOrigen, idDestino, idJugador, atacantes int) mensajes.JsonData](<#func-partida-ataque>)
   - [func (p *Partida) AvanzarFase(jugador int) mensajes.JsonData](<#func-partida-avanzarfase>)
   - [func (p *Partida) EntrarPartida(u Usuario, ws *websocket.Conn) error](<#func-partida-entrarpartida>)
-  - [func (p *Partida) Enviar(id int, mensaje mensajes.JsonData)](<#func-partida-enviar>)
+  - [func (p *Partida) Enviar(idUsuario int, mensaje mensajes.JsonData)](<#func-partida-enviar>)
   - [func (p *Partida) EnviarATodos(mensaje mensajes.JsonData)](<#func-partida-enviaratodos>)
   - [func (p *Partida) EnviarCorreoFinPartida(smtpServer, smtpPort, correo, clave string) error](<#func-partida-enviarcorreofinpartida>)
   - [func (p *Partida) EnviarCorreoTurno(smtpServer, smtpPort, correo, clave string) error](<#func-partida-enviarcorreoturno>)
@@ -51,7 +51,7 @@ El paquete baseDatos proporciona funciones y tipos de datos para acceder a la ba
   - [func NuevaPartidaDAO(bd *sql.DB) PartidaDAO](<#func-nuevapartidadao>)
   - [func (dao *PartidaDAO) AbandonarPartida(p *Partida, IdUsuario int) mensajes.JsonData](<#func-partidadao-abandonarpartida>)
   - [func (dao *PartidaDAO) ActualizarPartida(p *Partida)](<#func-partidadao-actualizarpartida>)
-  - [func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida int, idUsuario int) error](<#func-partidadao-borrarnotificacionturno>)
+  - [func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida, idUsuario int) error](<#func-partidadao-borrarnotificacionturno>)
   - [func (dao *PartidaDAO) BorrarPartida(p *Partida) error](<#func-partidadao-borrarpartida>)
   - [func (dao *PartidaDAO) CrearPartida(creador Usuario, tiempoTurno int, nombreSala string,
     wsCreador *websocket.Conn) (*Partida, error)](<#func-partidadao-crearpartida>)
@@ -309,7 +309,7 @@ EntrarPartida añade un usuario a la partida\. Devuelve error en caso de no pode
 ### func \(\*Partida\) [Enviar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partida.go#L846>)
 
 ```go
-func (p *Partida) Enviar(id int, mensaje mensajes.JsonData)
+func (p *Partida) Enviar(idUsuario int, mensaje mensajes.JsonData)
 ```
 
 Enviar envía el mensaje pasado como parámetro al usuario con el identificador global indicado\, por el websocket correspondiente en la partida \`p\`\.
@@ -463,7 +463,7 @@ ActualizarPartida guarda en la base de datos el estado en que se encuentra la pa
 ### func \(\*PartidaDAO\) [BorrarNotificacionTurno](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/partidaDAO.go#L356>)
 
 ```go
-func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida int, idUsuario int) error
+func (dao *PartidaDAO) BorrarNotificacionTurno(idPartida, idUsuario int) error
 ```
 
 BorrarNotificacionTurno elimina de la base de datos la notificación que indica que es el turno del jugador indicado en la partida indicada\. Devuelve el error ocurrido\, o nil si se ha podido eliminar correctamente\.
@@ -653,19 +653,24 @@ func (dao *TiendaDAO) ObtenerTienda() (Tienda, error)
 
 ObtenerTienda devuelve los datos de la tienda de la base de datos\.
 
-## type [Usuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L12-L16>)
+## type [Usuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L12-L21>)
 
 Usuario contiene los datos de una cuenta de un usuario\.
 
 ```go
 type Usuario struct {
-    Id, Icono, Aspecto, Riskos int
-    Nombre, Correo, Clave      string
-    RecibeCorreos              bool
+    Id            int    `json:"id"`
+    Icono         int    `json:"icono"`
+    Aspecto       int    `json:"aspecto"`
+    Riskos        int    `json:"riskos"`
+    Nombre        string `json:"nombre"`
+    Correo        string `json:"correo"`
+    Clave         string `json:"clave"`
+    RecibeCorreos bool   `json:"recibeCorreos"`
 }
 ```
 
-### func \(\*Usuario\) [Modificar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L40>)
+### func \(\*Usuario\) [Modificar](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L42>)
 
 ```go
 func (u *Usuario) Modificar(c string, v string) error
@@ -673,17 +678,13 @@ func (u *Usuario) Modificar(c string, v string) error
 
 Modificar modifica el valor de un campo de la estructura de datos utilizando el nombre del campo y el valor codificado como un string\.
 
-### func \(\*Usuario\) [ToJSON](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L23>)
+### func \(\*Usuario\) [ToJSON](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuario.go#L26>)
 
 ```go
 func (u *Usuario) ToJSON() mensajes.JsonData
 ```
 
 ToJSON devuelve el usuario en formato JSON\.
-
-```
-CAMBIAR PARA USAR EL MAP ENCODER
-```
 
 ## type [UsuarioDAO](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L68-L70>)
 
@@ -703,7 +704,7 @@ func NuevoUsuarioDAO(bd *sql.DB) UsuarioDAO
 
 NuevoUsuarioDAO crea un UsuarioDAO\.
 
-### func \(\*UsuarioDAO\) [ActualizarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L293>)
+### func \(\*UsuarioDAO\) [ActualizarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L301>)
 
 ```go
 func (dao *UsuarioDAO) ActualizarUsuario(u Usuario) mensajes.JsonData
@@ -711,7 +712,7 @@ func (dao *UsuarioDAO) ActualizarUsuario(u Usuario) mensajes.JsonData
 
 ActualizarUsuario modifica en la base de datos un usuario\. Si se modifica correctamente\, devuelve error con código NoError en formato json\. En caso contrario devuelve el error ocurrido en el mismo formato\.
 
-### func \(\*UsuarioDAO\) [BorrarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L428>)
+### func \(\*UsuarioDAO\) [BorrarUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L445>)
 
 ```go
 func (dao *UsuarioDAO) BorrarUsuario(u Usuario) error
@@ -728,7 +729,7 @@ func (dao *UsuarioDAO) CrearCuenta(nombre, correo, clave string,
 
 CrearCuenta crea una cuenta de usuario en la base de datos y devuelve el usuario creado\. Devuelve error en caso de no poder crearla\.
 
-### func \(\*UsuarioDAO\) [IncrementarRiskos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L357>)
+### func \(\*UsuarioDAO\) [IncrementarRiskos](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L374>)
 
 ```go
 func (dao *UsuarioDAO) IncrementarRiskos(u *Usuario, r int) error
@@ -736,7 +737,7 @@ func (dao *UsuarioDAO) IncrementarRiskos(u *Usuario, r int) error
 
 IncrementarRiskos de un usuario en r\. Devuelve error en caso de no poder hacerlo\.
 
-### func \(\*UsuarioDAO\) [IniciarSesionCorreo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L198>)
+### func \(\*UsuarioDAO\) [IniciarSesionCorreo](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L206>)
 
 ```go
 func (dao *UsuarioDAO) IniciarSesionCorreo(correo, clave string) (Usuario, error)
@@ -744,7 +745,7 @@ func (dao *UsuarioDAO) IniciarSesionCorreo(correo, clave string) (Usuario, error
 
 IniciarSesionNombre devuelve los datos de un usuario que use el correo y clave pasados como parámetros\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [IniciarSesionNombre](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L164>)
+### func \(\*UsuarioDAO\) [IniciarSesionNombre](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L172>)
 
 ```go
 func (dao *UsuarioDAO) IniciarSesionNombre(nombre, clave string) (Usuario, error)
@@ -752,7 +753,7 @@ func (dao *UsuarioDAO) IniciarSesionNombre(nombre, clave string) (Usuario, error
 
 IniciarSesionNombre devuelve los datos de un usuario que use el nombre y clave pasados como parámetros\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [ObtenerId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L438>)
+### func \(\*UsuarioDAO\) [ObtenerId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L455>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerId(correo string) (int, error)
@@ -760,7 +761,7 @@ func (dao *UsuarioDAO) ObtenerId(correo string) (int, error)
 
 ObtenerId devuelve el identificador numérico en la base de datos del usuario que tiene el correo indicado\. Devuelve error si no existe el usuario o hay algún problema\.
 
-### func \(\*UsuarioDAO\) [ObtenerNotificaciones](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L370>)
+### func \(\*UsuarioDAO\) [ObtenerNotificaciones](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L387>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerNotificaciones(u Usuario) mensajes.JsonData
@@ -768,7 +769,7 @@ func (dao *UsuarioDAO) ObtenerNotificaciones(u Usuario) mensajes.JsonData
 
 ObtenerNotificaciones devuelve las notificaciones en formato json de un usuario\. Si no puede obtener las notificaciones devuelve error en formato json\.
 
-### func \(\*UsuarioDAO\) [ObtenerUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L226>)
+### func \(\*UsuarioDAO\) [ObtenerUsuario](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L234>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerUsuario(id int, clave string) (Usuario, error)
@@ -776,7 +777,7 @@ func (dao *UsuarioDAO) ObtenerUsuario(id int, clave string) (Usuario, error)
 
 ObtenerUsuario devuelve los datos de un usuario que tenga el id y la clave pasados como parámetros en la base de datos\. Si no existe devuelve error\.
 
-### func \(\*UsuarioDAO\) [ObtenerUsuarioId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L260>)
+### func \(\*UsuarioDAO\) [ObtenerUsuarioId](<https://github.com/UNIZAR-30226-2021-01/PS_Risk_server/blob/main/baseDatos/usuarioDAO.go#L268>)
 
 ```go
 func (dao *UsuarioDAO) ObtenerUsuarioId(id int) (Usuario, error)
